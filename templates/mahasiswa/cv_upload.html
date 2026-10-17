@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Unggah CV &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'mahasiswa:profile' %}">Profil</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Unggah CV</li>
+            </ol>
+        </nav>
+
+        <div class="pt-page-head">
+            <h1 class="h4 mb-0">Unggah / Ganti CV</h1>
+        </div>
+
+        <div class="card pt-card">
+            <div class="card-body">
+                {% if profile.cv_file %}
+                    <p class="text-muted small">
+                        CV saat ini tersimpan. Mengunggah berkas baru akan menggantikannya.
+                    </p>
+                {% endif %}
+
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.cv_file.id_for_label }}" class="form-label">
+                            {{ form.cv_file.label }}
+                        </label>
+                        {{ form.cv_file }}
+                        {% if form.cv_file.help_text %}
+                            <div class="form-text">{{ form.cv_file.help_text }}</div>
+                        {% endif %}
+                        {% for error in form.cv_file.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-primary pt-btn-shine">Unggah</button>
+                    <a href="{% url 'mahasiswa:profile' %}" class="btn btn-outline-secondary">Batal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

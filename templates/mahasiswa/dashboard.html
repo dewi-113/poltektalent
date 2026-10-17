@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Mahasiswa &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="pt-page-head">
+    <div>
+        <div class="pt-eyebrow mb-1">Dashboard</div>
+        <h1 class="h4 mb-0">Halo, {{ profile.nama|default:user.email }}</h1>
+    </div>
+    <a href="{% url 'lowongan:list' %}" class="btn btn-primary btn-sm pt-btn-shine">Cari Lowongan</a>
+</div>
+
+<div class="row g-3 mb-4 pt-stagger">
+    <div class="col-6 col-md-3">
+        <div class="card pt-stat-card h-100"><div class="card-body">
+            <div class="pt-stat-num">{{ stats.total }}</div>
+            <div class="pt-stat-cap">Total Lamaran</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card pt-stat-card h-100"><div class="card-body">
+            <div class="pt-stat-num">{{ stats.diproses }}</div>
+            <div class="pt-stat-cap">Diproses</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card pt-stat-card h-100"><div class="card-body">
+            <div class="pt-stat-num">{{ stats.diterima }}</div>
+            <div class="pt-stat-cap">Diterima</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card pt-stat-card h-100"><div class="card-body">
+            <div class="pt-stat-num">{{ stats.ditolak }}</div>
+            <div class="pt-stat-cap">Ditolak</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header fw-semibold">Lamaran Saya</div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Lowongan</th>
+                    <th>Perusahaan</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lamaran in lamaran_list %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'lowongan:detail' lamaran.lowongan.pk %}">
+                                {{ lamaran.lowongan.judul }}
+                            </a>
+                        </td>
+                        <td>{{ lamaran.lowongan.perusahaan.nama|default:lamaran.lowongan.perusahaan.user.email }}</td>
+                        <td>{{ lamaran.created_at|date:"d M Y" }}</td>
+                        <td>
+                            {% if lamaran.status == "diterima" %}
+                                <span class="badge text-bg-success">{{ lamaran.get_status_display }}</span>
+                            {% elif lamaran.status == "ditolak" %}
+                                <span class="badge text-bg-danger">{{ lamaran.get_status_display }}</span>
+                            {% elif lamaran.status == "diproses" %}
+                                <span class="badge text-bg-info">{{ lamaran.get_status_display }}</span>
+                            {% else %}
+                                <span class="badge text-bg-secondary">{{ lamaran.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            Anda belum melamar lowongan apa pun.
+                            <a href="{% url 'lowongan:list' %}">Cari lowongan</a>.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include "_pagination.html" %}
+{% endblock %}

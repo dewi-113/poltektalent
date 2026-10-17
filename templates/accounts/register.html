@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card pt-card">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3 text-center">Buat Akun Baru</h1>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+                        {{ form.email }}
+                        {% for error in form.email.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <fieldset class="mb-3">
+                        <legend class="form-label fs-6">Daftar sebagai</legend>
+                        {% for radio in form.role %}
+                            <div class="form-check">
+                                {{ radio.tag }}
+                                <label class="form-check-label" for="{{ radio.id_for_label }}">
+                                    {{ radio.choice_label }}
+                                </label>
+                            </div>
+                        {% endfor %}
+                        {% for error in form.role.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </fieldset>
+
+                    <div class="mb-3">
+                        <label for="{{ form.password1.id_for_label }}" class="form-label">Kata sandi</label>
+                        {{ form.password1 }}
+                        <div class="form-text">{{ form.password1.help_text }}</div>
+                        {% for error in form.password1.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.password2.id_for_label }}" class="form-label">Ulangi kata sandi</label>
+                        {{ form.password2 }}
+                        {% for error in form.password2.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary pt-btn-shine w-100">Daftar</button>
+                </form>
+
+                <p class="text-center mt-3 mb-0 small">
+                    Sudah punya akun? <a href="{% url 'accounts:login' %}">Masuk</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

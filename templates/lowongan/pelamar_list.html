@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Pelamar: {{ lowongan.judul }} &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'lowongan:mine' %}">Kelola Lowongan</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ lowongan.judul }}</li>
+    </ol>
+</nav>
+
+<div class="pt-page-head">
+    <h1 class="h4 mb-0">Pelamar &mdash; {{ lowongan.judul }}</h1>
+    <span class="text-muted small">{{ page_obj.paginator.count }} pelamar</span>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nama</th>
+                    <th>NIM</th>
+                    <th>Program studi</th>
+                    <th class="text-center">Semester</th>
+                    <th>Status</th>
+                    <th class="text-end">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lamaran in lamaran_list %}
+                    <tr>
+                        <td>{{ lamaran.mahasiswa.nama|default:lamaran.mahasiswa.user.email }}</td>
+                        <td>{{ lamaran.mahasiswa.nim|default:"-" }}</td>
+                        <td>{{ lamaran.mahasiswa.prodi|default:"-" }}</td>
+                        <td class="text-center">{{ lamaran.mahasiswa.semester|default:"-" }}</td>
+                        <td>
+                            {% if lamaran.status == "diterima" %}
+                                <span class="badge text-bg-success">{{ lamaran.get_status_display }}</span>
+                            {% elif lamaran.status == "ditolak" %}
+                                <span class="badge text-bg-danger">{{ lamaran.get_status_display }}</span>
+                            {% elif lamaran.status == "diproses" %}
+                                <span class="badge text-bg-info">{{ lamaran.get_status_display }}</span>
+                            {% else %}
+                                <span class="badge text-bg-secondary">{{ lamaran.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <a href="{% url 'lowongan:pelamar_detail' lamaran.pk %}"
+                               class="btn btn-sm btn-outline-primary">Lihat</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            Belum ada pelamar untuk lowongan ini.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include "_pagination.html" %}
+{% endblock %}

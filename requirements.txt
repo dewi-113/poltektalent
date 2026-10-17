@@ -1,0 +1,23 @@
+# --- Core framework ---
+Django>=5.2,<5.3
+
+# --- Database driver (MySQL 8) ---
+mysqlclient>=2.2.4
+
+# --- Application server ---
+gunicorn>=22.0.0
+
+# --- Environment / config ---
+python-dotenv>=1.0.1
+
+# --- Static files serving under gunicorn ---
+whitenoise>=6.7.0
+
+# --- Password hashing (stronger than PBKDF2 default) ---
+argon2-cffi>=23.1.0
+
+# --- Brute-force protection (used from Stage 2) ---
+django-axes>=6.5.0
+
+# --- Metrics endpoint (used from Stage 8) ---
+django-prometheus>=2.3.1

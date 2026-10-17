@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Akun Terkunci &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="alert alert-warning shadow-sm">
+            <h1 class="h4 alert-heading">Akun sementara terkunci</h1>
+            <p class="mb-0">
+                Terlalu banyak percobaan masuk yang gagal. Silakan tunggu beberapa saat
+                sebelum mencoba lagi.
+            </p>
+        </div>
+        <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary">Kembali ke halaman masuk</a>
+    </div>
+</div>
+{% endblock %}

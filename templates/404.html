@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Halaman Tidak Ditemukan &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card pt-card text-center">
+            <div class="card-body py-5">
+                <div class="pt-icon mb-3 mx-auto" style="width:4rem;height:4rem;font-size:1.4rem;">404</div>
+                <h1 class="h4 mb-2">Halaman tidak ditemukan</h1>
+                <p class="text-muted mb-4">
+                    Halaman yang kamu cari tidak ada atau sudah dipindahkan.
+                </p>
+                <a href="{% url 'index' %}" class="btn btn-primary pt-btn-shine">Kembali ke Beranda</a>
+                <a href="{% url 'lowongan:list' %}" class="btn btn-outline-secondary">Lihat Lowongan</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

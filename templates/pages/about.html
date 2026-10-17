@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Tentang &middot; Poltektalent{% endblock %}
+{% block meta_description %}Tentang Poltektalent, platform CV, portofolio, dan magang yang dikembangkan oleh tim PBLRKS321 untuk mahasiswa.{% endblock %}
+
+{% block content %}
+<div class="pt-page-head">
+    <div>
+        <div class="pt-eyebrow mb-1">Tentang</div>
+        <h1 class="h3 mb-0">Tentang Poltektalent</h1>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card pt-card mb-4">
+            <div class="card-body">
+                <p class="mb-3">
+                    <strong>Poltektalent</strong> adalah platform berbasis web yang mempertemukan
+                    mahasiswa dengan perusahaan mitra untuk mencari dan mengelola magang dalam
+                    satu tempat. Mahasiswa dapat membuat profil, mengunggah CV, menelusuri
+                    lowongan, dan melamar secara online; perusahaan dapat mempublikasikan
+                    lowongan sekaligus mengelola pelamar dan status seleksi.
+                </p>
+                <p class="mb-0 text-muted small">
+                    Dibangun dengan Django dan didesain agar cepat, aman, serta mudah dipakai.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card pt-card h-100 pt-reveal">
+                    <div class="card-body">
+                        <div class="pt-icon mb-2">CV</div>
+                        <h2 class="h6">Profil &amp; CV</h2>
+                        <p class="small text-muted mb-0">Kelola portofolio dan CV dalam satu profil.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card pt-card h-100 pt-reveal">
+                    <div class="card-body">
+                        <div class="pt-icon mb-2">?</div>
+                        <h2 class="h6">Cari Lowongan</h2>
+                        <p class="small text-muted mb-0">Telusuri dan filter lowongan magang relevan.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card pt-card h-100 pt-reveal">
+                    <div class="card-body">
+                        <div class="pt-icon mb-2">&#10003;</div>
+                        <h2 class="h6">Lamar Online</h2>
+                        <p class="small text-muted mb-0">Kirim lamaran dan pantau statusnya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card pt-card">
+            <div class="card-body text-center">
+                <img src="{% static 'img/logo-polibatam.png' %}" alt="Logo PBLRKS321"
+                     class="pt-logo mb-3" style="width:5rem;height:5rem;">
+                <h2 class="h5 mb-1">Tim PBLRKS321</h2>
+                <p class="text-muted small mb-0">Pengembang Poltektalent.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

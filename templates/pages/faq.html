@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ &middot; Poltektalent{% endblock %}
+{% block meta_description %}Pertanyaan yang sering diajukan tentang Poltektalent: cara daftar, melamar magang, mengunggah CV, dan status lamaran.{% endblock %}
+
+{% block content %}
+<div class="pt-page-head">
+    <div>
+        <div class="pt-eyebrow mb-1">Bantuan</div>
+        <h1 class="h3 mb-0">Pertanyaan Umum</h1>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        Bagaimana cara membuat akun?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Klik <em>Daftar</em>, isi email dan kata sandi, lalu pilih peran
+                        (mahasiswa atau perusahaan). Setelah itu kamu bisa melengkapi profil.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        Bagaimana cara melamar lowongan magang?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Masuk sebagai mahasiswa, buka halaman <em>Lowongan</em>, pilih lowongan
+                        yang diinginkan, lalu tekan <em>Lamar Sekarang</em>. Lamaran dapat
+                        dipantau di dashboard.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        Format CV apa yang didukung?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        CV diunggah dalam format <strong>PDF</strong> dengan ukuran maksimal
+                        2&nbsp;MB. Berkas disimpan secara privat dan hanya diakses pihak yang
+                        berwenang.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                        Bagaimana perusahaan mengelola pelamar?
+                    </button>
+                </h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Perusahaan dapat membuka <em>Kelola</em>, memilih lowongan, melihat daftar
+                        pelamar, membaca profil &amp; CV, serta memperbarui status lamaran
+                        (Dikirim, Diproses, Diterima, Ditolak).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-muted small mt-3 mb-0">
+            Masih ada pertanyaan? Hubungi tim PBLRKS321.
+        </p>
+    </div>
+</div>
+{% endblock %}

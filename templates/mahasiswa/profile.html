@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Profil Saya &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="pt-page-head">
+    <div>
+        <div class="pt-eyebrow mb-1">Akun</div>
+        <h1 class="h4 mb-0">Profil Mahasiswa</h1>
+    </div>
+    <a href="{% url 'mahasiswa:profile_edit' %}" class="btn btn-primary btn-sm pt-btn-shine">Edit Profil</a>
+</div>
+
+<div class="card pt-card">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Nama lengkap</dt>
+            <dd class="col-sm-9">{{ profile.nama|default:"-" }}</dd>
+
+            <dt class="col-sm-3">NIM</dt>
+            <dd class="col-sm-9">{{ profile.nim|default:"-" }}</dd>
+
+            <dt class="col-sm-3">Program studi</dt>
+            <dd class="col-sm-9">{{ profile.prodi|default:"-" }}</dd>
+
+            <dt class="col-sm-3">Semester</dt>
+            <dd class="col-sm-9">{{ profile.semester|default:"-" }}</dd>
+
+            <dt class="col-sm-3">Bio</dt>
+            <dd class="col-sm-9">{{ profile.bio|default:"-"|linebreaksbr }}</dd>
+
+            <dt class="col-sm-3">Skill</dt>
+            <dd class="col-sm-9">
+                {% for skill in profile.skills_list %}
+                    <span class="badge text-bg-secondary">{{ skill }}</span>
+                {% empty %}-{% endfor %}
+            </dd>
+
+            <dt class="col-sm-3">GitHub</dt>
+            <dd class="col-sm-9">
+                {% if profile.github_url %}
+                    <a href="{{ profile.github_url }}" rel="noopener noreferrer" target="_blank">{{ profile.github_url }}</a>
+                {% else %}-{% endif %}
+            </dd>
+
+            <dt class="col-sm-3">LinkedIn</dt>
+            <dd class="col-sm-9">
+                {% if profile.linkedin_url %}
+                    <a href="{{ profile.linkedin_url }}" rel="noopener noreferrer" target="_blank">{{ profile.linkedin_url }}</a>
+                {% else %}-{% endif %}
+            </dd>
+
+            <dt class="col-sm-3">CV</dt>
+            <dd class="col-sm-9">
+                {% if profile.cv_file %}
+                    <span class="badge text-bg-success">Sudah diunggah</span>
+                    <a href="{% url 'mahasiswa:cv_download' profile.pk %}"
+                       class="btn btn-sm btn-outline-primary ms-2">Unduh</a>
+                    <a href="{% url 'mahasiswa:cv_upload' %}"
+                       class="btn btn-sm btn-outline-secondary ms-1">Ganti CV</a>
+                {% else %}
+                    <span class="badge text-bg-warning">Belum ada</span>
+                    <a href="{% url 'mahasiswa:cv_upload' %}"
+                       class="btn btn-sm btn-primary ms-2">Unggah CV</a>
+                {% endif %}
+            </dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}

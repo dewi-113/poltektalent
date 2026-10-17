@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Masuk &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="pt-login-stage pt-reveal">
+    <div class="pt-login-card">
+        <div class="text-center mb-4">
+            <span class="pt-mark mb-3" style="width:3rem;height:3rem;border-radius:1rem;font-size:1.1rem;">PT</span>
+            <h1 class="h4 pt-login-title mb-1">Selamat datang kembali</h1>
+            <p class="text-muted small mb-0">Masuk untuk melanjutkan</p>
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger py-2 small">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="{{ form.username.id_for_label }}" class="form-label">Email</label>
+                {{ form.username }}
+                {% for error in form.username.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-4">
+                <label for="{{ form.password.id_for_label }}" class="form-label">Kata sandi</label>
+                {{ form.password }}
+                {% for error in form.password.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn btn-primary w-100 pt-btn-shine py-2">Masuk</button>
+        </form>
+
+        <p class="text-center mt-4 mb-0 small text-muted">
+            Belum punya akun? <a href="{% url 'accounts:register' %}">Daftar di sini</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

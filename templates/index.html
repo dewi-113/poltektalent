@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Poltektalent &middot; Bangun Karier Lebih Cepat{% endblock %}
+
+{% block meta_description %}Poltektalent — platform CV, portofolio, dan lowongan magang mahasiswa PBLRKS321. Cari lowongan magang, unggah CV, dan pantau lamaran dalam satu tempat.{% endblock %}
+{% block og_title %}Poltektalent — Platform CV & Magang Mahasiswa PBLRKS321{% endblock %}
+
+{% block content %}
+<section class="pt-hero pt-reveal mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge text-bg-light text-primary mb-3">PBLRKS321</span>
+            <h1 class="display-5 fw-bold mb-3">Bangun kariermu, mulai dari sini.</h1>
+            <p class="fs-6 mb-4 opacity-75">
+                Profil, CV, dan lamaran magang dalam satu tempat.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg pt-btn-shine">Mulai</a>
+                    <a href="{% url 'lowongan:list' %}" class="btn btn-outline-light btn-lg">Cari Lowongan</a>
+                {% else %}
+                    <a href="{% url 'accounts:dashboard_redirect' %}" class="btn btn-light btn-lg pt-btn-shine">Dashboard</a>
+                    <a href="{% url 'lowongan:list' %}" class="btn btn-outline-light btn-lg">Cari Lowongan</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="pt-stat">
+                        <div class="pt-stat-value">{{ stats.lowongan }}</div>
+                        <div class="pt-stat-label">Lowongan aktif</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="pt-stat">
+                        <div class="pt-stat-value">{{ stats.perusahaan }}</div>
+                        <div class="pt-stat-label">Perusahaan</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="pt-stat">
+                        <div class="pt-stat-value">{{ stats.mahasiswa }}</div>
+                        <div class="pt-stat-label">Mahasiswa</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="pt-stat">
+                        <div class="pt-stat-value">100%</div>
+                        <div class="pt-stat-label">Gratis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="row g-3 pt-stagger">
+        <div class="col-md-4">
+            <div class="card pt-card h-100">
+                <div class="card-body">
+                    <div class="pt-icon mb-3">1</div>
+                    <h2 class="h6 mb-1">Profil &amp; CV</h2>
+                    <p class="text-muted small mb-0">Kelola profil dan CV PDF secara privat.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card pt-card h-100">
+                <div class="card-body">
+                    <div class="pt-icon mb-3">2</div>
+                    <h2 class="h6 mb-1">Lamar mudah</h2>
+                    <p class="text-muted small mb-0">Temukan lowongan dan lamar dalam satu klik.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card pt-card h-100">
+                <div class="card-body">
+                    <div class="pt-icon mb-3">3</div>
+                    <h2 class="h6 mb-1">Pantau status</h2>
+                    <p class="text-muted small mb-0">Ikuti progres lamaranmu secara real-time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4">
+    <div class="pt-page-head">
+        <h2 class="h4 mb-0">Lowongan terbaru</h2>
+        <a href="{% url 'lowongan:list' %}" class="btn btn-sm btn-outline-primary">Lihat semua</a>
+    </div>
+    <div class="row g-3">
+        {% for lowongan in latest_lowongan %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card pt-card h-100 pt-reveal">
+                    <div class="card-body d-flex flex-column">
+                        <h3 class="h6 card-title mb-1">
+                            <a class="text-decoration-none" href="{% url 'lowongan:detail' lowongan.pk %}">
+                                {{ lowongan.judul }}
+                            </a>
+                        </h3>
+                        <p class="card-subtitle mb-2 text-muted small">
+                            {{ lowongan.perusahaan.nama|default:lowongan.perusahaan.user.email }}
+                        </p>
+                        <p class="card-text flex-grow-1 small">{{ lowongan.deskripsi|truncatewords:12 }}</p>
+                        <div class="mb-3 d-flex flex-wrap gap-1">
+                            {% if lowongan.bidang %}<span class="badge text-bg-light border">{{ lowongan.bidang }}</span>{% endif %}
+                            {% if lowongan.lokasi %}<span class="badge text-bg-light border">{{ lowongan.lokasi }}</span>{% endif %}
+                        </div>
+                        <a class="btn btn-sm btn-primary" href="{% url 'lowongan:detail' lowongan.pk %}">
+                            Lihat detail
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="card pt-card">
+                    <div class="card-body text-center py-5 text-muted">Belum ada lowongan aktif.</div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% if not user.is_authenticated %}
+<section class="card pt-card text-center pt-reveal">
+    <div class="card-body py-5">
+        <h2 class="h5 mb-2">Siap mulai?</h2>
+        <p class="text-muted small mb-3">Daftar gratis dan unggah CV-mu.</p>
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg pt-btn-shine">Daftar Sekarang</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

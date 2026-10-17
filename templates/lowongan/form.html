@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == 'create' %}Buat Lowongan{% else %}Edit Lowongan{% endif %} &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="pt-page-head">
+            <h1 class="h4 mb-0">
+                {% if mode == 'create' %}Buat Lowongan Baru{% else %}Edit Lowongan{% endif %}
+            </h1>
+        </div>
+        <div class="card pt-card">
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                        {% if field.name == 'status_aktif' %}
+                            <div class="mb-3 form-check">
+                                {{ field }}
+                                <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {% for error in field.errors %}
+                                    <div class="text-danger small">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.help_text %}
+                                    <div class="form-text">{{ field.help_text }}</div>
+                                {% endif %}
+                                {% for error in field.errors %}
+                                    <div class="text-danger small">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary pt-btn-shine">Simpan</button>
+                    <a href="{% url 'lowongan:mine' %}" class="btn btn-outline-secondary">Batal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

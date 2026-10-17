@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Profil Perusahaan &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="pt-page-head">
+    <div>
+        <div class="pt-eyebrow mb-1">Akun</div>
+        <h1 class="h4 mb-0">Profil Perusahaan</h1>
+    </div>
+    <a href="{% url 'perusahaan:profile_edit' %}" class="btn btn-primary btn-sm pt-btn-shine">Edit Profil</a>
+</div>
+
+<div class="card pt-card">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Nama perusahaan</dt>
+            <dd class="col-sm-9">{{ profile.nama|default:"-" }}</dd>
+
+            <dt class="col-sm-3">Bidang usaha</dt>
+            <dd class="col-sm-9">{{ profile.bidang|default:"-" }}</dd>
+
+            <dt class="col-sm-3">Lokasi</dt>
+            <dd class="col-sm-9">{{ profile.lokasi|default:"-" }}</dd>
+
+            <dt class="col-sm-3">Deskripsi</dt>
+            <dd class="col-sm-9">{{ profile.deskripsi|default:"-"|linebreaksbr }}</dd>
+
+            <dt class="col-sm-3">Website</dt>
+            <dd class="col-sm-9">
+                {% if profile.website %}
+                    <a href="{{ profile.website }}" rel="noopener noreferrer" target="_blank">{{ profile.website }}</a>
+                {% else %}-{% endif %}
+            </dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}

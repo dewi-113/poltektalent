@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Kelola Lowongan &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<div class="pt-page-head">
+    <div>
+        <div class="pt-eyebrow mb-1">Kelola</div>
+        <h1 class="h4 mb-0">Lowongan Saya</h1>
+    </div>
+    <a href="{% url 'lowongan:create' %}" class="btn btn-primary btn-sm pt-btn-shine">+ Buat Lowongan</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Judul</th>
+                    <th>Bidang</th>
+                    <th>Lokasi</th>
+                    <th class="text-center">Kuota</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th class="text-end">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lowongan in lowongan_list %}
+                    <tr>
+                        <td>{{ lowongan.judul }}</td>
+                        <td>{{ lowongan.bidang|default:"-" }}</td>
+                        <td>{{ lowongan.lokasi|default:"-" }}</td>
+                        <td class="text-center">{{ lowongan.kuota }}</td>
+                        <td>{{ lowongan.deadline|default:"-" }}</td>
+                        <td>
+                            {% if lowongan.status_aktif %}
+                                <span class="badge text-bg-success">Aktif</span>
+                            {% else %}
+                                <span class="badge text-bg-secondary">Nonaktif</span>
+                            {% endif %}
+                            {% if lowongan.is_expired %}
+                                <span class="badge text-bg-warning">Kedaluwarsa</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <a href="{% url 'lowongan:pelamar_list' lowongan.pk %}"
+                               class="btn btn-sm btn-outline-secondary">Pelamar</a>
+                            <a href="{% url 'lowongan:update' lowongan.pk %}"
+                               class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="{% url 'lowongan:delete' lowongan.pk %}"
+                               class="btn btn-sm btn-outline-danger">Hapus</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            Belum ada lowongan. Klik "Buat Lowongan" untuk menambahkan.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include "_pagination.html" %}
+{% endblock %}

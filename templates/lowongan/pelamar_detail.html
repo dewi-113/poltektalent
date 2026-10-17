@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Profil Pelamar &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'lowongan:mine' %}">Kelola Lowongan</a></li>
+        <li class="breadcrumb-item">
+            <a href="{% url 'lowongan:pelamar_list' lamaran.lowongan.pk %}">{{ lamaran.lowongan.judul }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">Pelamar</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card pt-card">
+            <div class="card-body">
+                <h1 class="h5 mb-1">
+                    {{ lamaran.mahasiswa.nama|default:lamaran.mahasiswa.user.email }}
+                </h1>
+                <p class="text-muted small mb-3">{{ lamaran.mahasiswa.user.email }}</p>
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">NIM</dt>
+                    <dd class="col-sm-9">{{ lamaran.mahasiswa.nim|default:"-" }}</dd>
+
+                    <dt class="col-sm-3">Program studi</dt>
+                    <dd class="col-sm-9">{{ lamaran.mahasiswa.prodi|default:"-" }}</dd>
+
+                    <dt class="col-sm-3">Semester</dt>
+                    <dd class="col-sm-9">{{ lamaran.mahasiswa.semester|default:"-" }}</dd>
+
+                    <dt class="col-sm-3">Bio</dt>
+                    <dd class="col-sm-9">{{ lamaran.mahasiswa.bio|default:"-"|linebreaksbr }}</dd>
+
+                    <dt class="col-sm-3">Skill</dt>
+                    <dd class="col-sm-9">
+                        {% for skill in lamaran.mahasiswa.skills_list %}
+                            <span class="badge text-bg-secondary">{{ skill }}</span>
+                        {% empty %}-{% endfor %}
+                    </dd>
+
+                    <dt class="col-sm-3">GitHub</dt>
+                    <dd class="col-sm-9">
+                        {% if lamaran.mahasiswa.github_url %}
+                            <a href="{{ lamaran.mahasiswa.github_url }}" target="_blank" rel="noopener noreferrer">
+                                {{ lamaran.mahasiswa.github_url }}</a>
+                        {% else %}-{% endif %}
+                    </dd>
+
+                    <dt class="col-sm-3">LinkedIn</dt>
+                    <dd class="col-sm-9">
+                        {% if lamaran.mahasiswa.linkedin_url %}
+                            <a href="{{ lamaran.mahasiswa.linkedin_url }}" target="_blank" rel="noopener noreferrer">
+                                {{ lamaran.mahasiswa.linkedin_url }}</a>
+                        {% else %}-{% endif %}
+                    </dd>
+
+                    <dt class="col-sm-3">CV</dt>
+                    <dd class="col-sm-9">
+                        {% if lamaran.mahasiswa.cv_file %}
+                            <span class="badge text-bg-success">Tersedia</span>
+                            <a href="{% url 'mahasiswa:cv_download' lamaran.mahasiswa.pk %}"
+                               class="btn btn-sm btn-outline-primary ms-2">Unduh CV</a>
+                        {% else %}
+                            <span class="badge text-bg-warning">Belum diunggah</span>
+                        {% endif %}
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card pt-card">
+            <div class="card-body">
+                <h2 class="h6">Ubah Status Lamaran</h2>
+                <p class="text-muted small">
+                    Status saat ini:
+                    <strong>{{ lamaran.get_status_display }}</strong>
+                </p>
+                <form method="post" action="{% url 'lowongan:lamaran_status' lamaran.pk %}">
+                    {% csrf_token %}
+                    {{ status_form.status }}
+                    <button type="submit" class="btn btn-primary pt-btn-shine w-100 mt-2">Simpan Status</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

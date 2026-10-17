@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lowongan.judul }} &middot; Poltektalent{% endblock %}
+
+{% block content %}
+<a href="{% url 'lowongan:list' %}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Kembali</a>
+
+<div class="card pt-card">
+    <div class="card-body">
+        <h1 class="h4 mb-1">{{ lowongan.judul }}</h1>
+        <h2 class="h6 text-muted mb-3">
+            {{ lowongan.perusahaan.nama|default:lowongan.perusahaan.user.email }}
+            {% if lowongan.perusahaan.lokasi %} &middot; {{ lowongan.perusahaan.lokasi }}{% endif %}
+        </h2>
+
+        <div class="mb-3">
+            {% if lowongan.bidang %}<span class="badge text-bg-light border">{{ lowongan.bidang }}</span>{% endif %}
+            {% if lowongan.lokasi %}<span class="badge text-bg-light border">{{ lowongan.lokasi }}</span>{% endif %}
+            <span class="badge text-bg-light border">Kuota {{ lowongan.kuota }}</span>
+            {% if lowongan.deadline %}
+                <span class="badge text-bg-light border">Batas: {{ lowongan.deadline }}</span>
+            {% endif %}
+        </div>
+
+        <h3 class="h6">Deskripsi</h3>
+        <p>{{ lowongan.deskripsi|linebreaksbr }}</p>
+
+        {% if lowongan.requirement %}
+            <h3 class="h6">Persyaratan</h3>
+            <p>{{ lowongan.requirement|linebreaksbr }}</p>
+        {% endif %}
+
+        <hr>
+        {% if user.is_authenticated and user.is_mahasiswa %}
+            {% if has_applied %}
+                <span class="badge text-bg-success fs-6">Anda sudah melamar lowongan ini</span>
+                <a href="{% url 'mahasiswa:dashboard' %}" class="btn btn-outline-secondary ms-2">Lihat lamaran saya</a>
+            {% elif lowongan.is_open %}
+                <form method="post" action="{% url 'lowongan:apply' lowongan.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary pt-btn-shine">Lamar Sekarang</button>
+                </form>
+            {% else %}
+                <span class="text-muted">Lowongan sudah ditutup.</span>
+            {% endif %}
+        {% elif not user.is_authenticated %}
+            <a href="{% url 'accounts:login' %}" class="btn btn-primary pt-btn-shine">Masuk untuk melamar</a>
+        {% else %}
+            <span class="text-muted small">Hanya akun mahasiswa yang dapat melamar.</span>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

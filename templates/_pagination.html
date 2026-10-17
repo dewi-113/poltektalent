@@ -1,0 +1,44 @@
+{% if page_obj.paginator.num_pages > 1 %}
+    <nav aria-label="Navigasi halaman" class="mt-4">
+        <ul class="pagination justify-content-center mb-1">
+            <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+                {% if page_obj.has_previous %}
+                    <a class="page-link"
+                       href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+                       rel="prev">&laquo; Sebelumnya</a>
+                {% else %}
+                    <span class="page-link">&laquo; Sebelumnya</span>
+                {% endif %}
+            </li>
+
+            {% for num in page_range %}
+                {% if num == page_obj.paginator.ELLIPSIS %}
+                    <li class="page-item disabled"><span class="page-link">{{ num }}</span></li>
+                {% elif num == page_obj.number %}
+                    <li class="page-item active" aria-current="page">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ num }}">{{ num }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+                {% if page_obj.has_next %}
+                    <a class="page-link"
+                       href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+                       rel="next">Berikutnya &raquo;</a>
+                {% else %}
+                    <span class="page-link">Berikutnya &raquo;</span>
+                {% endif %}
+            </li>
+        </ul>
+        <p class="text-center text-muted small mb-0">
+            Halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}
+            &middot; {{ page_obj.paginator.count }} data
+        </p>
+    </nav>
+{% endif %}
